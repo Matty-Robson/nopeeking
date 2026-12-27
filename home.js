@@ -19,6 +19,24 @@ if (!still) {
   $('.phone', peek).addEventListener('pointerenter', () => { shy.classList.add('closed'); setTimeout(() => shy.classList.remove('closed'), 700); });
 }
 
+// Try two seconds glides down to the next section: quick at first, then easing out. Scrolling by hand takes over at once.
+if (!still) $('a[href="#try"]').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const from = scrollY, began = performance.now(), hand = new AbortController();
+  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(name, () => hand.abort(), { passive: true, signal: hand.signal });
+  const step = now => {
+    if (hand.signal.aborted) return;
+    const part = Math.min(1, Math.max(0, now - began) / 1100), to = $('#try').getBoundingClientRect().top + scrollY;
+    scrollTo(0, from + (to - from) * (1 - (1 - part) ** 4));
+    if (part < 1) return requestAnimationFrame(step);
+    hand.abort();
+    // The ordinary jump, now without any distance left: it sets the address and where the keyboard carries on from.
+    location.hash = 'try';
+  };
+  requestAnimationFrame(step);
+});
+
 // A video is fetched only once someone is near it.
 const near = (video, then) => new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { watch.disconnect(); video.preload = 'auto'; video.load(); then?.(); } }, { rootMargin: '100%' }).observe(video);
 
