@@ -1,9 +1,10 @@
 /* The landing page only. Colours and type come from style.css. */
-.home { overflow-x: clip; }
+/* Everything sits in a frame of 1440 px at most. --gut is the empty room either side of it on wider windows. */
+.home { --gut: max(0px, (100vw - 1440px) / 2); --side: calc(clamp(1.5rem, 6vw, 6rem) + var(--gut)); overflow-x: clip; }
 .home main { display: block; }
 .ink { --paper: #0e0e10; --ink: #fff; --muted: #c9c9cf; --line: #3a3a40; background: var(--paper); color: var(--ink); }
 .red { --paper: #d92b22; --ink: #fff; --muted: #fff; background: var(--paper); color: var(--ink); }
-.home section { --side: clamp(1.5rem, 6vw, 6rem); padding: clamp(5rem, 12vw, 9rem) var(--side); }
+.home section { padding: clamp(5rem, 12vw, 9rem) var(--side); }
 .home h1, .home h2 { font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; margin: 0 0 1.5rem; }
 .home h1 { font-size: clamp(4.25rem, 11.5vw, 10.5rem); max-width: 5.2em; }
 .home h2 { font-size: clamp(3rem, 7vw, 6rem); }
@@ -12,7 +13,7 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 2rem 0 0; }
 .actions .button { margin: 0; }
 .soon { font-weight: 600; }
-.home .bar-top { position: absolute; z-index: 5; inset: 0 0 auto; padding: 1.75rem clamp(1.5rem, 6vw, 6rem); background: none; align-items: flex-start; }
+.home .bar-top { position: absolute; z-index: 5; inset: 0 0 auto; padding: 1.75rem var(--side); background: none; align-items: flex-start; }
 .home .bar-top .logo { width: 6.5rem; }
 
 /* Hero: the eyes look over the top of the phone. */
@@ -30,7 +31,7 @@
 @keyframes rise { from { transform: translateY(85%); } }
 
 /* Try it. The red spreads from the button when the clip is locked. */
-.try { position: relative; isolation: isolate; scroll-margin: 0; --side: clamp(1.5rem, 6vw, 6rem); }
+.try { position: relative; isolation: isolate; scroll-margin: 0; }
 .home .try { padding-block: clamp(4rem, 8vh, 6rem); }
 .try::before { content: ''; position: absolute; z-index: -1; inset: 0; background: #d92b22; clip-path: circle(0 at 50% calc(100% - 11rem)); transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .try.locked { --ink: #fff; --paper: #d92b22; color: var(--ink); }
@@ -45,9 +46,10 @@
 .shut { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem; background: #0e0e10; color: #fff; font-weight: 600; clip-path: inset(0 0 100%); transition: clip-path 0.35s cubic-bezier(0.7, 0, 0.2, 1); }
 .locked .shut { clip-path: inset(0); }
 .shut .eyes { width: 9rem; }
-.picker { position: relative; margin: 2rem calc(var(--side) * -1) 0; height: 6.5rem; transition: opacity 0.3s; }
+.picker { position: relative; margin: 2rem calc(var(--gut) - var(--side)) 0; height: 6.5rem; transition: opacity 0.3s; }
 .locked .picker { opacity: 0; pointer-events: none; }
 .strip { height: 100%; overflow-x: auto; scrollbar-width: none; cursor: grab; scroll-snap-type: x mandatory; }
+@media (min-width: 1441px) { .strip { -webkit-mask: linear-gradient(90deg, transparent, #000 6rem calc(100% - 6rem), transparent); mask: linear-gradient(90deg, transparent, #000 6rem calc(100% - 6rem), transparent); } }
 .strip::-webkit-scrollbar { display: none; }
 .strip:active { cursor: grabbing; }
 .strip:focus-visible { outline: 3px solid var(--red); outline-offset: 6px; }
@@ -125,7 +127,8 @@ html:not(.js) .year, html:not(.js) .hold, html:not(.js) .picker, html:not(.js) .
 .nudge li img { border-radius: 0.65rem; }
 .nudge li p { margin: 0; line-height: 1.35; }
 .nudge b { display: block; font-weight: 600; }
-.home .private { border-top: 1px solid var(--line); }
+.home .private, .home .private + .get { position: relative; }
+.private::before, .private + .get::before { content: ''; position: absolute; inset: 0 var(--gut) auto; border-top: 1px solid var(--line); }
 .private { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
 .home .private h2 { font-size: clamp(2.75rem, 5.2vw, 4.75rem); max-width: 7em; margin: 0; }
 .closing { display: block; width: clamp(7rem, 11vw, 10rem); margin-bottom: 2rem; }
@@ -147,9 +150,8 @@ html:not(.js) .year, html:not(.js) .hold, html:not(.js) .picker, html:not(.js) .
 .app-icon .eyes { width: 58%; }
 .home .get h2 { margin: 0 0 1.25rem; }
 .get .actions { margin: 0 0 1rem; }
-.get .soon { font-size: 1.25rem; }
 .get .note { margin: 0; }
-.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 2rem clamp(1.5rem, 6vw, 6rem); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 2rem var(--side); }
 .foot nav { flex-wrap: wrap; margin: 0 -0.75rem; }
 .foot p { margin: 0; color: var(--muted); }
 
