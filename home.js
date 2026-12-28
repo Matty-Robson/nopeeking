@@ -1,4 +1,4 @@
-// The landing page only. Nothing is stored, and nothing is sent anywhere.
+// The landing page only. Nothing is sent anywhere.
 (() => {
 const $ = (selector, from = document) => from.querySelector(selector);
 const root = document.documentElement;
@@ -137,8 +137,8 @@ const pieces = Array.from({ length: DAYS }, (_, day) => {
 const part = (value, from, to) => Math.max(0, Math.min(1, (value - from) / (to - from)));
 let colours, size = {};
 const measure = () => {
-  const style = getComputedStyle(wait), dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  colours = { ink: style.getPropertyValue('--ink'), red: '#d92b22', line: dark ? '#3a3a40' : '#dedee3', missed: '#85858e' };
+  const style = getComputedStyle(wait);
+  colours = { ink: style.getPropertyValue('--ink'), red: '#d92b22', line: style.getPropertyValue('--line'), missed: '#85858e' };
   const a = sky.getBoundingClientRect(), b = block.getBoundingClientRect(), ratio = Math.min(2, devicePixelRatio || 1);
   size = { width: a.width, height: a.height, left: b.left - a.left, top: b.top - a.top, block: b.width };
   sky.width = a.width * ratio; sky.height = a.height * ratio; pen.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -189,6 +189,7 @@ reset();
 if (!still) addEventListener('scroll', redraw, { passive: true });
 new ResizeObserver(reset).observe(stage);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reset);
+new MutationObserver(reset).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 document.fonts?.ready.then(reset);
 
 // Reminders: the top one fades out, the rest move up, and a new one fades in below. All are lines the app can send.
@@ -231,6 +232,7 @@ const follow = () => {
 };
 const state = () => { const playing = !film.paused && !film.ended; screen.classList.toggle('playing', playing); play.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film'); follow(); };
 ['play', 'pause', 'ended', 'seeked'].forEach(type => film.addEventListener(type, state));
-play.addEventListener('click', () => { if (film.paused) film.play().catch(() => {}); else film.pause(); });
+// The controls hide while it plays, so a tap anywhere on the film pauses it and brings them back.
+screen.addEventListener('click', () => { if (film.paused) film.play().catch(() => {}); else film.pause(); });
 new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) film.pause(); }).observe(screen);
 })();

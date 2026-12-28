@@ -2,8 +2,11 @@
 @font-face { font-family: Geist; font-weight: 400; src: url(fonts/geist-400.ttf); font-display: swap; }
 @font-face { font-family: Geist; font-weight: 600; src: url(fonts/geist-600.ttf); font-display: swap; }
 @font-face { font-family: Geist; font-weight: 700; src: url(fonts/geist-700.ttf); font-display: swap; }
-:root { color-scheme: light dark; --paper: #fff; --ink: #0e0e10; --muted: #5e5e66; --line: #dcdce1; --soft: #f5f5f7; --red: #d92b22; }
-@media (prefers-color-scheme: dark) { :root { --paper: #0e0e10; --ink: #fff; --muted: #c9c9cf; --line: #3a3a40; --soft: #1d1d21; } }
+:root { color-scheme: light dark; --paper: #fff; --ink: #0e0e10; --muted: #5e5e66; --line: #dcdce1; --soft: #f5f5f7; --red: #d92b22; --sun: none; --moon: block; }
+/* Dark is written twice: chosen by the device, and chosen with the sun and moon (theme.js). Keep both the same. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --paper: #0e0e10; --ink: #fff; --muted: #c9c9cf; --line: #3a3a40; --soft: #1d1d21; --sun: block; --moon: none; } }
+:root[data-theme=dark] { color-scheme: dark; --paper: #0e0e10; --ink: #fff; --muted: #c9c9cf; --line: #3a3a40; --soft: #1d1d21; --sun: block; --moon: none; }
+:root[data-theme=light] { color-scheme: light; }
 * { box-sizing: border-box; }
 ::selection { background: var(--red); color: #fff; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 Geist, -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
@@ -11,8 +14,14 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625r
 header { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
 .logo { display: block; width: 7rem; }
 .logo svg { display: block; width: 100%; height: auto; }
-nav { display: flex; gap: 0.5rem; margin-right: -0.75rem; }
+nav { display: flex; align-items: center; gap: 0.5rem; margin-right: -0.75rem; }
 nav a { padding: 0.65rem 0.75rem; white-space: nowrap; color: var(--muted); text-decoration: none; }
+.theme { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.theme[hidden] { display: none; }
+.theme svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun { display: var(--sun); }
+.theme .moon { display: var(--moon); }
+.theme:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 nav a[aria-current] { color: var(--ink); font-weight: 600; }
 /* One dot for each day of a short project, with the film at the end, as in the app. */
 .days { display: flex; gap: 0.6rem; margin: 2.75rem 0 3rem; }
@@ -25,4 +34,4 @@ p { margin: 0 0 0.85rem; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: var(--red); text-decoration-thickness: 2px; overflow-wrap: anywhere; }
 a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
 .button { display: inline-block; margin: 0.75rem 0 0; padding: 0.95rem 1.6rem; border-radius: 2rem; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; }
-@media (hover: hover) { nav a:hover { color: var(--ink); } .button:hover { background: #b9231b; } }
+@media (hover: hover) { nav a:hover, .theme:hover { color: var(--ink); } .button:hover { background: #b9231b; } }

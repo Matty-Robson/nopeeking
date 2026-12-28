@@ -8,6 +8,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="home.css">
 <link rel="canonical" href="https://nopeeking.co.uk/">
 <meta property="og:type" content="website">
@@ -20,7 +21,7 @@
 <script src="home.js" defer></script>
 </head>
 <body class="home">
-<header class="bar-top ink">
+<header class="bar-top">
 <a class="logo" href="index.html" aria-label="No Peeking"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="860" height="713" viewBox="0 0 860 713" fill="none">
 <path fill="var(--ink)" d="M265.6 253.7V9.5H385.3V357.5L232.3 391.5L119.7 210.9V416.4L0 443V9.5H120.9L265.6 253.7Z"/>
 <path fill="var(--ink)" d="M640.2 0C686.2 0 725.5 9.3 758 28C791 46.3 816.2 72.5 833.7 106.6C851.2 140.2 860 180.2 860 226.5C860 235.4 859.7 244 859 252.4L731 280.8C735.2 264.9 737.3 246.8 737.3 226.5C737.3 198.9 733.4 175.4 725.7 155.9C717.9 136.4 706.7 121.6 692.1 111.4C677.8 100.9 660.5 95.6 640.2 95.6C619.8 95.6 602.3 100.9 587.7 111.4C573.4 121.6 562.4 136.4 554.7 155.9C547 175.4 543.1 198.9 543.1 226.5C543.1 254.1 547 277.7 554.7 297.1C557.7 304.7 561.2 311.5 565.1 317.6L445.5 344.2C428.7 311 420.4 271.7 420.4 226.5C420.4 180.2 429.1 140.2 446.6 106.6C464.1 72.5 489.4 46.3 522.3 28C555.3 9.3 594.6 0 640.2 0Z"/>
@@ -34,17 +35,18 @@
 <nav aria-label="Pages">
 <a href="help/index.html">Help</a>
 <a href="privacy/index.html">Privacy</a>
+<button type="button" class="theme" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></button>
 </nav>
 </header>
 <main>
-<section class="hero ink">
+<section class="hero">
 <div class="hero-words">
 <h1>Two seconds a day.</h1>
 <p class="lead">Locked until your film is ready. Even you can’t look.</p>
 <p class="actions"><a class="button" href="#try">Try two seconds</a> <span class="soon">Coming soon to the App Store</span></p>
 </div>
 <div class="peek" aria-hidden="true">
-<svg class="eyes" viewBox="493 332 316 176" aria-hidden="true"><path fill="#fff" d="M517.2 385.5L579.5 371.6C585.6 370.2 591.8 373 594.9 378.4C605.3 396.6 605.4 402.6 607.5 414.3C611 434 613.6 458 611.3 474C606 493 598.5 506.2 592.8 506.2H517.9C511.8 506.2 506.5 502.3 504.5 496.6C495.6 470.9 495.5 457.4 495.5 446.7C495.5 438.8 495.1 418.7 507.5 393.2C509.4 389.2 512.9 386.4 517.2 385.5ZM718.7 342.8L756 335.2C774.9 331.5 792.7 346.9 803.1 396.4C807.8 420 807.8 446 803.1 468.2C797 491 787 506.2 777.6 506.2H712.1C698.8 506.3 685.1 470 685.1 430.7C685.1 389 702.2 346.1 718.7 342.8Z"/><g class="pupils"><ellipse fill="#0e0e10" cx="590" cy="447.8" rx="29.5" ry="44.3"/><ellipse fill="#0e0e10" cx="783" cy="432.3" rx="30.2" ry="48.9"/></g><path class="lid" fill="#0e0e10" d="M480 330H830V494L480 508Z"/></svg>
+<svg class="eyes" viewBox="493 332 316 176" aria-hidden="true"><path fill="var(--ink)" d="M517.2 385.5L579.5 371.6C585.6 370.2 591.8 373 594.9 378.4C605.3 396.6 605.4 402.6 607.5 414.3C611 434 613.6 458 611.3 474C606 493 598.5 506.2 592.8 506.2H517.9C511.8 506.2 506.5 502.3 504.5 496.6C495.6 470.9 495.5 457.4 495.5 446.7C495.5 438.8 495.1 418.7 507.5 393.2C509.4 389.2 512.9 386.4 517.2 385.5ZM718.7 342.8L756 335.2C774.9 331.5 792.7 346.9 803.1 396.4C807.8 420 807.8 446 803.1 468.2C797 491 787 506.2 777.6 506.2H712.1C698.8 506.3 685.1 470 685.1 430.7C685.1 389 702.2 346.1 718.7 342.8Z"/><g class="pupils"><ellipse fill="var(--paper)" cx="590" cy="447.8" rx="29.5" ry="44.3"/><ellipse fill="var(--paper)" cx="783" cy="432.3" rx="30.2" ry="48.9"/></g><path class="lid" fill="var(--paper)" d="M480 330H830V494L480 508Z"/></svg>
 <div class="phone"><img src="images/home.jpg" width="800" height="1738" alt=""><i></i></div>
 </div>
 </section>
@@ -63,7 +65,7 @@
 </div>
 <div class="moment"><video class="chosen" src="videos/pick.mp4" poster="images/pick.jpg" width="540" height="960" muted playsinline preload="none" aria-label="A spaniel at the beach"></video>
 <button type="button" class="pause" aria-label="Pause the two seconds"></button>
-<div class="shut" aria-hidden="true"><svg class="eyes" viewBox="493 332 316 176" aria-hidden="true"><path fill="#fff" d="M517.2 385.5L579.5 371.6C585.6 370.2 591.8 373 594.9 378.4C605.3 396.6 605.4 402.6 607.5 414.3C611 434 613.6 458 611.3 474C606 493 598.5 506.2 592.8 506.2H517.9C511.8 506.2 506.5 502.3 504.5 496.6C495.6 470.9 495.5 457.4 495.5 446.7C495.5 438.8 495.1 418.7 507.5 393.2C509.4 389.2 512.9 386.4 517.2 385.5ZM718.7 342.8L756 335.2C774.9 331.5 792.7 346.9 803.1 396.4C807.8 420 807.8 446 803.1 468.2C797 491 787 506.2 777.6 506.2H712.1C698.8 506.3 685.1 470 685.1 430.7C685.1 389 702.2 346.1 718.7 342.8Z"/><g class="pupils"><ellipse fill="#0e0e10" cx="590" cy="447.8" rx="29.5" ry="44.3"/><ellipse fill="#0e0e10" cx="783" cy="432.3" rx="30.2" ry="48.9"/></g><path class="lid" fill="#0e0e10" d="M480 330H830V494L480 508Z"/></svg><span>Locked</span></div></div>
+<div class="shut" aria-hidden="true"><svg class="eyes" viewBox="493 332 316 176" aria-hidden="true"><path fill="var(--ink)" d="M517.2 385.5L579.5 371.6C585.6 370.2 591.8 373 594.9 378.4C605.3 396.6 605.4 402.6 607.5 414.3C611 434 613.6 458 611.3 474C606 493 598.5 506.2 592.8 506.2H517.9C511.8 506.2 506.5 502.3 504.5 496.6C495.6 470.9 495.5 457.4 495.5 446.7C495.5 438.8 495.1 418.7 507.5 393.2C509.4 389.2 512.9 386.4 517.2 385.5ZM718.7 342.8L756 335.2C774.9 331.5 792.7 346.9 803.1 396.4C807.8 420 807.8 446 803.1 468.2C797 491 787 506.2 777.6 506.2H712.1C698.8 506.3 685.1 470 685.1 430.7C685.1 389 702.2 346.1 718.7 342.8Z"/><g class="pupils"><ellipse fill="var(--paper)" cx="590" cy="447.8" rx="29.5" ry="44.3"/><ellipse fill="var(--paper)" cx="783" cy="432.3" rx="30.2" ry="48.9"/></g><path class="lid" fill="var(--paper)" d="M480 330H830V494L480 508Z"/></svg><span>Locked</span></div></div>
 </div>
 <div class="picker">
 <div class="strip" tabindex="0" role="group" aria-label="Sample video. Scroll left or right to choose two seconds."><div class="frames"></div></div>
@@ -136,7 +138,7 @@
 </section>
 
 <section class="get" id="get">
-<div class="app-icon" aria-hidden="true"><svg class="eyes" viewBox="493 332 316 176" aria-hidden="true"><path fill="#fff" d="M517.2 385.5L579.5 371.6C585.6 370.2 591.8 373 594.9 378.4C605.3 396.6 605.4 402.6 607.5 414.3C611 434 613.6 458 611.3 474C606 493 598.5 506.2 592.8 506.2H517.9C511.8 506.2 506.5 502.3 504.5 496.6C495.6 470.9 495.5 457.4 495.5 446.7C495.5 438.8 495.1 418.7 507.5 393.2C509.4 389.2 512.9 386.4 517.2 385.5ZM718.7 342.8L756 335.2C774.9 331.5 792.7 346.9 803.1 396.4C807.8 420 807.8 446 803.1 468.2C797 491 787 506.2 777.6 506.2H712.1C698.8 506.3 685.1 470 685.1 430.7C685.1 389 702.2 346.1 718.7 342.8Z"/><g class="pupils"><ellipse fill="#0e0e10" cx="590" cy="447.8" rx="29.5" ry="44.3"/><ellipse fill="#0e0e10" cx="783" cy="432.3" rx="30.2" ry="48.9"/></g><path class="lid" fill="#0e0e10" d="M480 330H830V494L480 508Z"/></svg></div>
+<div class="app-icon" aria-hidden="true"><svg class="eyes" viewBox="493 332 316 176" aria-hidden="true"><path fill="var(--ink)" d="M517.2 385.5L579.5 371.6C585.6 370.2 591.8 373 594.9 378.4C605.3 396.6 605.4 402.6 607.5 414.3C611 434 613.6 458 611.3 474C606 493 598.5 506.2 592.8 506.2H517.9C511.8 506.2 506.5 502.3 504.5 496.6C495.6 470.9 495.5 457.4 495.5 446.7C495.5 438.8 495.1 418.7 507.5 393.2C509.4 389.2 512.9 386.4 517.2 385.5ZM718.7 342.8L756 335.2C774.9 331.5 792.7 346.9 803.1 396.4C807.8 420 807.8 446 803.1 468.2C797 491 787 506.2 777.6 506.2H712.1C698.8 506.3 685.1 470 685.1 430.7C685.1 389 702.2 346.1 718.7 342.8Z"/><g class="pupils"><ellipse fill="var(--paper)" cx="590" cy="447.8" rx="29.5" ry="44.3"/><ellipse fill="var(--paper)" cx="783" cy="432.3" rx="30.2" ry="48.9"/></g><path class="lid" fill="var(--paper)" d="M480 330H830V494L480 508Z"/></svg></div>
 <div>
 <h2>Get the app.</h2>
 <p class="actions"><a class="button" href="https://testflight.apple.com/join/rVNxjTh6">Join the closed beta</a> <span class="soon">Coming soon to the App Store</span></p>
@@ -145,7 +147,7 @@
 </div>
 </section>
 </main>
-<footer class="foot ink">
+<footer class="foot">
 <p>© 2026 No Peeking</p>
 <nav aria-label="More">
 <a href="help/index.html">Help</a>
