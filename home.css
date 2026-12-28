@@ -150,6 +150,7 @@ html:not(.js) .year, html:not(.js) .hold, html:not(.js) .picker, html:not(.js) .
 .app-icon .eyes { width: 58%; }
 .home .get h2 { margin: 0 0 1.25rem; }
 .get .actions { margin: 0 0 1rem; }
+.get .places { margin: 0 0 0.35rem; font-weight: 600; }
 .get .note { margin: 0; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 2rem var(--side); }
 .foot nav { flex-wrap: wrap; margin: 0 -0.75rem; }
